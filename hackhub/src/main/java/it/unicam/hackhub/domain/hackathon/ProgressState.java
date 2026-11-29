@@ -15,7 +15,7 @@ public class ProgressState extends AbstractHackathonState {
 
     @Override
     public void passaAlProssimoStato() {
-        hackathon.cambiaStato(new EvaluationState(hackathon));
+        hackathon.cambiaStato(HackathonStateFactory.crea(HackathonStateType.IN_VALUTAZIONE, hackathon));
     }
 
     /**

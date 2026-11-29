@@ -1,18 +1,24 @@
 package it.unicam.hackhub.domain.hackathon;
 
 /**
- * Factory del pattern State: dato un tipo e il Context, restituisce
- * l'oggetto-stato corrispondente.
+ * Factory degli stati dell'hackathon: dato un tipo e il Context,
+ * restituisce l'oggetto-stato corrispondente.
  *
- * Serve soprattutto per RICOSTRUIRE lo stato quando un hackathon viene
- * caricato dalla persistenza, dove si salva solo il valore enumerato
- * e non l'oggetto.
+ * E' l'unico punto in cui gli stati concreti vengono istanziati: la usano
+ * il costruttore di Hackathon (stato iniziale) e ogni stato quando passa
+ * alla fase successiva. Cosi' Hackathon e gli stati non dipendono dalle
+ * classi concrete degli altri stati.
+ *
+ * E' una Simple Factory (metodo statico), non il Factory Method del GoF.
  */
 public final class HackathonStateFactory {
 
     private HackathonStateFactory() { }
 
     public static HackathonState crea(HackathonStateType tipo, Hackathon hackathon) {
+        if (tipo == null || hackathon == null) {
+            throw new IllegalArgumentException("Tipo di stato e hackathon sono obbligatori");
+        }
         return switch (tipo) {
             case IN_ISCRIZIONE  -> new SubscriptionState(hackathon);
             case IN_CORSO       -> new ProgressState(hackathon);

@@ -55,7 +55,8 @@ public class Hackathon {
         this.organizzatore = organizzatore;
         this.giudice = giudice;
         this.mentori = List.copyOf(mentori);
-        this.stato = new SubscriptionState(this); // ogni hackathon nasce in iscrizione
+        // ogni hackathon nasce in iscrizione; lo stato lo costruisce la factory
+        this.stato = HackathonStateFactory.crea(HackathonStateType.IN_ISCRIZIONE, this);
     }
 
     // ===== operazioni delegate allo stato corrente =====

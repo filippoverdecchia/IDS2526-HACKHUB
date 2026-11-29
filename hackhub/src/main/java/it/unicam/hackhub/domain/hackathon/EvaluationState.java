@@ -15,7 +15,7 @@ public class EvaluationState extends AbstractHackathonState {
 
     @Override
     public void passaAlProssimoStato() {
-        hackathon.cambiaStato(new EndedState(hackathon));
+        hackathon.cambiaStato(HackathonStateFactory.crea(HackathonStateType.CONCLUSO, hackathon));
     }
 
     /**

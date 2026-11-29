@@ -16,7 +16,7 @@ public class SubscriptionState extends AbstractHackathonState {
 
     @Override
     public void passaAlProssimoStato() {
-        hackathon.cambiaStato(new ProgressState(hackathon));
+        hackathon.cambiaStato(HackathonStateFactory.crea(HackathonStateType.IN_CORSO, hackathon));
     }
 
     /**
