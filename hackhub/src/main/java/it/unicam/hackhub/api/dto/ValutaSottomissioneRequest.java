@@ -16,8 +16,9 @@ public record ValutaSottomissioneRequest(
         @NotBlank(message = "il giudizio e' obbligatorio")
         String giudizio,
 
+        @NotNull(message = "il punteggio e' obbligatorio")
         @Min(value = 0, message = "il punteggio minimo e' 0")
         @Max(value = 10, message = "il punteggio massimo e' 10")
-        int punteggio
+        Integer punteggio
 ) {
 }

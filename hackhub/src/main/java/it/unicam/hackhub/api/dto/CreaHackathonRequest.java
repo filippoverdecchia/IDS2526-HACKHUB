@@ -38,8 +38,9 @@ public record CreaHackathonRequest(
         @NotNull @Positive(message = "il premio deve essere positivo")
         BigDecimal premio,
 
+        @NotNull(message = "la dimensione massima del team e' obbligatoria")
         @Min(value = 1, message = "la dimensione massima del team deve essere almeno 1")
-        int dimensioneMaxTeam,
+        Integer dimensioneMaxTeam,
 
         @NotNull(message = "l'organizzatore e' obbligatorio")
         UUID idOrganizzatore,
