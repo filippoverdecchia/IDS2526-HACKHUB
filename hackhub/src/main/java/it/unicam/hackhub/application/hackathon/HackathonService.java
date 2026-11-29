@@ -8,10 +8,12 @@ import it.unicam.hackhub.domain.staff.Giudice;
 import it.unicam.hackhub.domain.staff.MembroStaff;
 import it.unicam.hackhub.domain.staff.Mentore;
 import it.unicam.hackhub.domain.staff.Organizzatore;
+import it.unicam.hackhub.domain.staff.RuoloStaff;
 import it.unicam.hackhub.domain.team.Team;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
 
@@ -53,10 +55,7 @@ public class HackathonService {
         Giudice giudice =
                 caricaConRuolo(dati.idGiudice(), Giudice.class, "Giudice");
 
-        List<Mentore> mentori = new ArrayList<>();
-        for (UUID idMentore : dati.idMentori()) {
-            mentori.add(caricaConRuolo(idMentore, Mentore.class, "Mentore"));
-        }
+        List<Mentore> mentori = caricaMentori(dati.idMentori());
 
         Hackathon hackathon = new Hackathon(
                 dati.nome(), dati.regolamento(), dati.scadenzaIscrizioni(),
@@ -134,6 +133,32 @@ public class HackathonService {
         if (dati.idMentori() == null || dati.idMentori().isEmpty()) {
             throw new IllegalArgumentException("E' richiesto almeno un Mentore");
         }
+    }
+
+    /**
+     * Carica i mentori con una sola richiesta al repository, come nel
+     * sequence diagram SD_CreaHackathon, e verifica che ognuno esista,
+     * compaia una sola volta e abbia il ruolo di mentore.
+     */
+    private List<Mentore> caricaMentori(List<UUID> idMentori) {
+        if (new HashSet<>(idMentori).size() != idMentori.size()) {
+            throw new IllegalArgumentException("Lo stesso mentore e' indicato piu' volte");
+        }
+
+        List<MembroStaff> trovati = staffRepository.trovaPerIds(idMentori);
+        if (trovati.size() != idMentori.size()) {
+            throw new IllegalArgumentException("Uno o piu' mentori non sono stati trovati");
+        }
+
+        List<Mentore> mentori = new ArrayList<>();
+        for (MembroStaff membro : trovati) {
+            if (membro.ruolo() != RuoloStaff.MENTORE) {
+                throw new IllegalArgumentException(
+                        "Il membro dello staff " + membro.getId() + " non ha il ruolo di Mentore");
+            }
+            mentori.add((Mentore) membro);
+        }
+        return mentori;
     }
 
     /**
