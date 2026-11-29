@@ -42,7 +42,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"nome\": \"I Byte Perduti\",\r\n  \"idCreatore\": \"1634a09b-d65f-49fa-b25d-4b34d39aa80a\"\r\n}",
+          "raw": "{\n  \"nome\": \"I Byte Perduti\",\n  \"idCreatore\": \"{{idUtente1}}\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -62,7 +62,20 @@
           ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201 || pm.response.code === 200) {",
+              "    pm.collectionVariables.set(\"idTeam\", pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "3 - Iscrivi team",
@@ -170,6 +183,123 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "7 - Invita utente nel team",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201 || pm.response.code === 200) {",
+              "    pm.collectionVariables.set(\"idInvito\", pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idMittente\": \"{{idUtente1}}\",\n  \"emailDestinatario\": \"giulia@studenti.unicam.it\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/team/{{idTeam}}/inviti",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "team",
+            "{{idTeam}}",
+            "inviti"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8 - Accetta invito nel team",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idUtente\": \"{{idUtente2}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/inviti/{{idInvito}}/accetta",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "inviti",
+            "{{idInvito}}",
+            "accetta"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9 - Consulta elenco hackathon",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/hackathons",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "hackathons"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "idUtente1",
+      "value": "",
+      "description": "UUID di 'Utente 1' (Luca) stampato in console all'avvio"
+    },
+    {
+      "key": "idUtente2",
+      "value": "",
+      "description": "UUID di 'Utente 2' (Giulia) stampato in console all'avvio"
+    },
+    {
+      "key": "idTeam",
+      "value": "",
+      "description": "Impostato in automatico da '2 - Crea Team'"
+    },
+    {
+      "key": "idInvito",
+      "value": "",
+      "description": "Impostato in automatico da '7 - Invita utente nel team'"
     }
   ]
 }
