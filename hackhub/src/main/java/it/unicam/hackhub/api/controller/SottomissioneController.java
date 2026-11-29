@@ -32,7 +32,7 @@ public class SottomissioneController {
 
     /** Caso d'uso "Invia sottomissione". */
     @PostMapping("/sottomissioni")
-    public ResponseEntity<SottomissioneResponse> invia(
+    public ResponseEntity<SottomissioneResponse> inviaSottomissione(
             @PathVariable UUID idHackathon,
             @Valid @RequestBody InviaSottomissioneRequest richiesta) {
 
@@ -45,7 +45,7 @@ public class SottomissioneController {
 
     /** Caso d'uso "Valuta sottomissione". */
     @PostMapping("/valutazioni")
-    public ResponseEntity<ValutazioneResponse> valuta(
+    public ResponseEntity<ValutazioneResponse> valutaSottomissione(
             @PathVariable UUID idHackathon,
             @Valid @RequestBody ValutaSottomissioneRequest richiesta) {
 

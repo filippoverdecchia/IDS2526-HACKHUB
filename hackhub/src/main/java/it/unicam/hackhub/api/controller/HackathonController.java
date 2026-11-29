@@ -36,7 +36,7 @@ public class HackathonController {
 
     /** Caso d'uso "Crea hackathon". */
     @PostMapping
-    public ResponseEntity<HackathonResponse> crea(@Valid @RequestBody CreaHackathonRequest richiesta) {
+    public ResponseEntity<HackathonResponse> creaHackathon(@Valid @RequestBody CreaHackathonRequest richiesta) {
         DatiHackathon dati = new DatiHackathon(
                 richiesta.nome(), richiesta.regolamento(), richiesta.scadenzaIscrizioni(),
                 richiesta.dataInizio(), richiesta.dataFine(), richiesta.luogo(),
